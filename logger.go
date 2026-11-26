@@ -31,21 +31,6 @@ func (l *Logger) SetLevel(level slog.Level) {
 	l.level.Set(level)
 }
 
-func (l *Logger) SetAttrs(attrs ...slog.Attr) {
-	for _, attr := range attrs {
-		l.logger = l.logger.With(attr)
-	}
-}
-
-func (l *Logger) SetMultiWriter(w io.Writer, others ...io.Writer) {
-	l.w = io.MultiWriter(append(others, l.w, w)...)
-	for _, other := range append(others, w) {
-		if closer, ok := other.(io.Closer); ok {
-			l.closers = append(l.closers, closer)
-		}
-	}
-}
-
 func (l *Logger) log(level slog.Level, msg string, args ...any) {
 	if l.color {
 		if cw, ok := l.w.(*colorWriter); ok {

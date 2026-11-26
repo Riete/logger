@@ -46,12 +46,6 @@ func WithMultiWriter(w io.Writer, others ...io.Writer) Option {
 	}
 }
 
-func WithAttrs(attrs ...slog.Attr) Option {
-	return func(l *Logger) {
-		l.SetAttrs(attrs...)
-	}
-}
-
 func WithCaller(key string, skip int) Option {
 	return func(l *Logger) {
 		l.caller = caller{enable: true, key: key, skip: skip}
